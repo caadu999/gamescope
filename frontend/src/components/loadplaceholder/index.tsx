@@ -1,9 +1,12 @@
 'use client';
 import { motion } from 'framer-motion';
+import useScrollLock from '@/components/SmoothScroll/useScrollLock';
 
 export default function Loader() {
+  useScrollLock(true);
+
   return (
-    <div className="flex gap-2">
+    <div data-scroll-lock className="flex gap-2">
       <motion.div
         animate={{
           y: [0, -15, 0],

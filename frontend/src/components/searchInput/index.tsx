@@ -2,13 +2,20 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+import { GoArrowUpRight } from 'react-icons/go';
 import { geist } from '../../../public/fonts/fonts';
 
-export default function SearchInput() {
+export default function SearchInput({
+  entranceDelay,
+  stacked = false,
+}: {
+  entranceDelay?: number;
+  stacked?: boolean;
+}) {
+  const reducedMotion = useReducedMotion();
   const [query, setQuery] = useState('');
   const Router = useRouter();
-  const [isHover, setIsHover] = useState(false);
   const [isHoverInput, setIsHoverInput] = useState(false);
 
   function handleSearch(e: React.FormEvent) {
@@ -18,15 +25,32 @@ export default function SearchInput() {
   }
 
   return (
-    <form
+    <motion.form
+      initial={
+        entranceDelay === undefined || reducedMotion
+          ? false
+          : { opacity: 0, y: 16 }
+      }
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        delay: reducedMotion ? 0 : entranceDelay,
+        duration: reducedMotion ? 0 : 0.46,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       onSubmit={handleSearch}
-      className={'flex items-center gap-4 overflow-hidden'}
+      className={`flex flex-col gap-4 overflow-hidden py-1 ${
+        stacked
+          ? 'w-[calc(100%+16px)] max-w-[408px] items-center md:w-auto md:max-w-none md:flex-row md:pr-1 lg:grid lg:w-full lg:max-w-[660px] lg:grid-cols-[minmax(0,26rem)_auto] lg:justify-start lg:pr-0'
+          : 'w-[calc(100%+16px)] max-w-[408px] items-center md:w-auto md:max-w-none md:flex-row md:pr-1'
+      }`}
     >
       <motion.div
-        className="flex"
-        initial={{
-          y: 50,
-        }}
+        className={
+          stacked ? 'flex w-full md:w-auto lg:w-full' : 'flex w-full md:w-auto'
+        }
+        initial={
+          entranceDelay !== undefined || reducedMotion ? false : { y: 50 }
+        }
 
         animate={{
           y: 0,
@@ -47,17 +71,15 @@ export default function SearchInput() {
           id="search"
           placeholder="Buscar jogos..."
           onChange={(e) => setQuery(e.target.value)}
-          className={
-            'h-12 w-60 rounded-[0.200rem] bg-[#292929] px-4 text-[#E8E8E3] outline-none md:w-80 lg:w-96'
-          }
+          className={`mb-1 h-12 w-full rounded-[0.400rem] bg-[#292929] px-4 text-[#E8E8E3] outline-none ${stacked ? 'md:w-[352px] lg:mb-0 lg:w-full' : 'md:w-[352px] lg:w-[416px]'}`}
         />
       </motion.div>
 
       <motion.div
-        className="flex"
-        initial={{
-          y: 50,
-        }}
+        className="flex shrink-0"
+        initial={
+          entranceDelay !== undefined || reducedMotion ? false : { y: 50 }
+        }
         animate={{
           y: 0,
         }}
@@ -68,54 +90,19 @@ export default function SearchInput() {
           ease: [0.16, 1, 0.3, 1],
         }}
       >
-        <motion.button
-          className={`relative flex h-14 w-36 items-center justify-center gap-4 overflow-hidden rounded-full border-[1.9px] border-solid border-[#CACACA] bg-[#080807] p-2 pl-5 pr-5 text-[20px] font-[700] transition-all duration-200 ease-in md:h-12 md:rounded-full md:text-[20px] lg:w-32 lg:text-[20px] ${geist.className}`}
-          onHoverStart={() => setIsHover(true)}
-          onHoverEnd={() => setIsHover(false)}
-          whileHover={{
-            backgroundColor: '#181818',
-          }}
-          initial={false}
+        <button
+          type="submit"
+          className={`flex h-12 w-[212px] items-center justify-center gap-2 rounded-md border-[2px] border-solid border-black bg-[#FF643D] px-3 text-base font-bold tracking-wide text-[#0A0A0A] transition-transform hover:-translate-y-px active:translate-y-1 ${stacked ? '' : 'lg:w-32'} ${geist.className}`}
         >
-          <motion.p
-            initial={false}
-            animate={{
-              y: isHover ? '-120%' : 0,
-            }}
-            transition={{
-              duration: 0.3,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="absolute flex shrink-0 items-center text-[#cacaca]"
-          >
-            BUSCAR
-          </motion.p>
-          <motion.p
-            initial={false}
-            animate={{
-              y: isHover ? 0 : '120%',
-            }}
-            transition={{
-              duration: 0.28,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="absolute z-30 flex shrink-0 items-center text-[#cacaca]"
-          >
-            BUSCAR
-          </motion.p>
-          <motion.div
-            animate={{
-              y: isHover ? '0%' : '100%',
-              scaleX: isHover ? 1 : 0.8,
-            }}
-            initial={false}
-            transition={{
-              duration: 0.24,
-            }}
-            className="absolute bottom-0 left-0 z-10 h-full w-full rounded-full bg-[#2D2D2D]"
-          ></motion.div>
-        </motion.button>
+          BUSCAR
+          <GoArrowUpRight
+            aria-hidden="true"
+            className="shrink-0"
+            size={20}
+            strokeWidth={0.8}
+          />
+        </button>
       </motion.div>
-    </form>
+    </motion.form>
   );
 }

@@ -26,27 +26,20 @@ export default function Accordion({ item, open, onToggle }: ItemProps) {
       onClick={() => onToggle(item.id)}
       onMouseEnter={() => setIsHover(true)}
       onMouseLeave={() => setIsHover(false)}
-      className={`flex w-full cursor-pointer flex-col items-start gap-6 overflow-hidden border-b border-dotted border-[#5c5c5c] p-6 px-2 text-[#a0a0a0] md:w-96 lg:w-[860px] xl:w-[900px] ${geist.className}`}
+      className={`flex w-full cursor-pointer flex-col items-center gap-6 overflow-hidden border-b border-dotted border-[#5c5c5c] p-6 px-2 text-[#a0a0a0] md:w-96 md:items-start lg:w-[860px] xl:w-[900px] ${geist.className}`}
       animate={{
-        backgroundColor: isOpen ? '#E8E8E3' : '#181715',
+        backgroundColor: isOpen ? '#2A2724' : '#181715',
       }}
       whileHover={{
-        backgroundColor: '#E8E8E3',
+        backgroundColor: '#23211F',
       }}
       transition={{
         duration: 0.4,
         ease: easeInOut,
       }}
     >
-      <button className="flex h-full w-full items-center text-[28px] font-bold md:justify-between">
-        <motion.h2
-          animate={{
-            x: isHover || isOpen ? 4 : 0,
-            color: isHover || isOpen ? '#141414' : '#E8E8E3',
-          }}
-        >
-          {item.question}
-        </motion.h2>{' '}
+      <button className="flex h-full w-full items-center justify-center text-center text-[28px] font-bold text-[#E8E8E3] md:justify-between md:text-left">
+        <h2>{item.question}</h2>
         <motion.div
           className="hidden md:flex"
           animate={{
@@ -61,16 +54,15 @@ export default function Accordion({ item, open, onToggle }: ItemProps) {
             },
           }}
         >
-          <FaPlus size={18} color={isOpen || isHover ? '#141414' : '#FF643D'} />
+          <FaPlus size={18} color="#FF643D" />
         </motion.div>
       </button>
       <AnimatePresence>
         {isOpen && (
           <motion.p
-            className="pl-2 font-[600] lg:text-[17px] xl:w-[60%]"
+            className="text-center font-[600] text-[#E8E8E3] md:pl-2 md:text-left lg:text-[17px] xl:w-[60%]"
             initial={{ opacity: 0, height: 0 }}
             animate={{
-              color: isOpen ? '#080807' : '#080807',
               opacity: 1,
               height: 'auto',
             }}

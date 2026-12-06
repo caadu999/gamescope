@@ -34,7 +34,7 @@ export function CursorFollow({ children, label }: HoverFollowBadgeProps) {
       {children}
 
       <motion.div
-        className="pointer-events-none absolute flex items-center justify-center gap-3 whitespace-nowrap rounded-[4px] bg-[#f3f1ec] px-[10px] py-[10px] text-[20px] font-bold text-[#141414]"
+        className="pointer-events-none absolute hidden items-center justify-center gap-3 whitespace-nowrap rounded-[4px] bg-[#f3f1ec] px-[10px] py-[10px] text-[20px] font-bold text-[#141414] md:flex"
         style={{
           left: springX,
           top: springY,

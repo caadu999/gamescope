@@ -20,6 +20,10 @@ html {
   scroll-behavior: smooth;
 }
 
+html:has([data-scroll-lock]) {
+  overflow: hidden;
+}
+
 body {
   display: flex;
   align-items: center;

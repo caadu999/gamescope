@@ -5,6 +5,13 @@
   flex-direction: column;
   min-height: calc(100vh - 80px);
 
+  width: 100%;
+  padding-inline: 16px;
+
+  @media (width < 768px) {
+    padding-top: 88px;
+  }
+
   &__grid {
     display: flex;
     flex-direction: column;
@@ -12,6 +19,7 @@
     justify-content: center;
     gap: 24px;
     flex-wrap: wrap;
+    width: 100%;
     margin-top: 24px;
     margin-bottom: 24px;
   }

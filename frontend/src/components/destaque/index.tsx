@@ -13,9 +13,12 @@ export default async function Destaque() {
   const descricao = `${jogos.summary?.substring(0, 180)}...`;
 
   return (
-    <Link href={`/jogos/${jogos.slug}`}>
+    <Link
+      className="w-[calc(100%+24px)] max-w-[408px] shrink-0 md:w-auto md:max-w-none md:shrink"
+      href={`/jogos/${jogos.slug}`}
+    >
       <CursorFollow label="Veja o destaque">
-        <section className="flex w-96 flex-col items-center rounded-xl border-[1px] border-solid border-[#2e2e2e] bg-[#111111] p-4 md:w-full lg:h-[400px] lg:w-[920px] lg:flex-row lg:gap-6 lg:p-4 xl:w-[1100px]">
+        <section className="flex w-full flex-col items-center rounded-[20px] border-[1px] border-solid border-[#2e2e2e] bg-[#111111] p-4 lg:h-[400px] lg:w-[944px] lg:flex-row lg:gap-6 lg:p-4 xl:w-[1140px]">
           <div
             className="flex h-80 w-[100%] flex-col justify-between rounded-lg bg-cover bg-center p-4 lg:h-full lg:w-96"
             style={{

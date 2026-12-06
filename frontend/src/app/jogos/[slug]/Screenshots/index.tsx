@@ -9,9 +9,9 @@ type jogoProps = {
 };
 
 export default function Screenshots({ jogo }: jogoProps) {
-  const screenshotOne = `https://images.igdb.com/igdb/image/upload/t_1080p/${jogo.screenshots[0]?.image_id}.jpg`;
-  const screenshotTwo = `https://images.igdb.com/igdb/image/upload/t_1080p/${jogo.screenshots[1]?.image_id}.jpg`;
-  const screenshotThree = `https://images.igdb.com/igdb/image/upload/t_1080p/${jogo.screenshots[2]?.image_id}.jpg`;
+  const screenshotOne = `https://images.igdb.com/igdb/image/upload/t_1080p/${jogo.screenshots?.[0]?.image_id}.jpg`;
+  const screenshotTwo = `https://images.igdb.com/igdb/image/upload/t_1080p/${jogo.screenshots?.[1]?.image_id}.jpg`;
+  const screenshotThree = `https://images.igdb.com/igdb/image/upload/t_1080p/${jogo.screenshots?.[2]?.image_id}.jpg`;
 
   return (
     <motion.div

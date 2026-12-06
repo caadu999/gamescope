@@ -9,17 +9,18 @@ import { Resultss } from '@/types/types';
 
 type Props = {
   jogo: Resultss;
+  query: string;
 };
 
-export default function ResultButton({ jogo }: Props) {
+export default function ResultButton({ jogo, query }: Props) {
   const [isHover, setIsHover] = useState(false);
 
   return (
     <Link
       onMouseEnter={() => setIsHover(true)}
       onMouseLeave={() => setIsHover(false)}
-      href={`/jogos/${jogo.slug}`}
-      className={`relative flex h-10 w-80 items-center justify-center gap-4 overflow-hidden whitespace-nowrap rounded-[4px] bg-[#E8E8E3] px-[10px] py-[10px] text-[20px] font-bold text-[#141414] lg:w-64 ${geist.className}`}
+      href={{ pathname: `/jogos/${jogo.slug}`, query: { q: query } }}
+      className={`relative flex h-10 w-full items-center justify-center gap-4 overflow-hidden whitespace-nowrap rounded-[4px] bg-[#E8E8E3] px-[10px] py-[10px] text-[20px] font-bold text-[#141414] lg:max-w-64 ${geist.className}`}
     >
       <motion.div
         initial={false}

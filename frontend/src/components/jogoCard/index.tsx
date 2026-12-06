@@ -19,7 +19,7 @@ export default function Card({ jogo }: CardProps) {
   const nota = String(jogo.rating).slice(0, 4);
 
   return (
-    <motion.section
+    <motion.li
       initial={{
         opacity: 0,
         y: 12,
@@ -37,23 +37,29 @@ export default function Card({ jogo }: CardProps) {
       onMouseEnter={() => setIsHover(true)}
       onMouseLeave={() => setIsHover(false)}
 
-      className="flex w-24 cursor-pointer flex-col justify-between rounded-sm bg-[#232323] md:w-96 xl:h-72 xl:max-w-96 xl:overflow-hidden"
+      className="flex min-w-0 flex-col overflow-hidden rounded-lg bg-[#232323] xl:max-w-96"
     >
       <Link
-        className="flex w-24 cursor-pointer flex-col justify-between rounded-sm bg-[#232323] md:w-full xl:overflow-hidden"
+        className="flex h-full w-full flex-col"
         href={`/jogos/${jogo.slug}`}
       >
-        <div className="relative h-40 overflow-hidden rounded-lg md:h-80 xl:rounded-none">
+        <div className="relative aspect-[3/4] w-full overflow-hidden xl:aspect-video">
           <Image
             className="object-cover transition-all duration-200 ease-in hover:scale-125"
             src={cover || '/placeholder.png'}
             alt={jogo.name}
             fill
+            sizes="(min-width: 1024px) 21vw, 45vw"
             quality={75}
           />
         </div>
 
-        <div className="relative hidden flex-col justify-between gap-2 lg:flex lg:h-full xl:p-4">
+        <h2
+          className={`break-words px-3 py-3 text-base xl:hidden ${oldschoolGrotesk.className}`}
+        >
+          {jogo.name}
+        </h2>
+        <div className="relative hidden flex-1 flex-col justify-between gap-2 xl:flex xl:p-4">
           <div className="flex items-center gap-2">
             <div className="flex h-[40px] w-full flex-col overflow-hidden">
               <motion.h1
@@ -130,6 +136,6 @@ export default function Card({ jogo }: CardProps) {
           <div className="hidden gap-2 xl:flex"></div>
         </div>
       </Link>
-    </motion.section>
+    </motion.li>
   );
 }

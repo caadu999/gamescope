@@ -5,11 +5,13 @@ import Header from '../components/header';
 import { WishlistProvider } from '@/context/wishlistContext';
 import './globals.css';
 import Footer from '@/components/Footer';
+import BackToTop from '@/components/BackToTop';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import Overlay from '@/components/overlay';
 import { ViewTransitions } from 'next-view-transitions';
 import { CardProvider } from '@/context/cardContext';
 import PainelLateral from '@/components/PainelLateral';
+import HeaderMobile from '@/components/headerMobile/header';
 
 const robFont = Roboto({
   subsets: ['latin'],
@@ -34,9 +36,11 @@ export default function RootLayout({
               <SmoothScroll>
                 <PainelLateral />
                 <Header />
+                <HeaderMobile />
                 <Overlay />
                 {children}
                 <Footer />
+                <BackToTop />
               </SmoothScroll>
             </WishlistProvider>
           </CardProvider>

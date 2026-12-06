@@ -14,7 +14,7 @@ export default function Info({ jogo }: infoProps) {
   const cover = `https://images.igdb.com/igdb/image/upload/t_original/${jogo.cover.image_id}.jpg`;
   const release = new Date(jogo.first_release_date * 1000).getFullYear();
 
-  const descricaoLimit = `${jogo.summary.substring(0, 400)}...`;
+  const descricaoLimit = `${jogo.summary?.substring(0, 400)}...`;
   const nomeUpper = jogo.name.toUpperCase();
   const nota = String(jogo.rating).slice(0, 4);
   return (
@@ -92,7 +92,7 @@ export default function Info({ jogo }: infoProps) {
         <p
           className={`${geist.className} w-full text-[20px] font-medium text-[#bbbbbb] lg:w-[60%]`}
         >
-          {jogo.summary.length > 400 ? descricaoLimit : jogo.summary}
+          {(jogo.summary?.length ?? 0) > 400 ? descricaoLimit : jogo.summary}
         </p>
         <div className={`flex flex-col gap-4 lg:items-end ${geist.className}`}>
           <div className="flex items-center gap-4">

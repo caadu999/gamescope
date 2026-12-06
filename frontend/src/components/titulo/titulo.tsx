@@ -32,7 +32,7 @@ export default function Titulo({ icon, text }: Props) {
 
       onMouseEnter={() => setIsHover(true)}
       onMouseLeave={() => setIsHover(false)}
-      className={`h-22 flex w-full select-none items-center justify-between overflow-hidden border-b border-dotted border-gray-400 p-4 md:mt-4`}
+      className={`h-22 flex w-full select-none justify-between overflow-hidden border-b border-dotted border-gray-400 p-4 md:mt-4 md:items-center`}
     >
       <div className="flex gap-6">
         <div className="text-[#E2E2E1]">{icon}</div>

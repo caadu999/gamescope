@@ -14,10 +14,10 @@ export default async function Categoria() {
   ]);
 
   return (
-    <div className="flex flex-col lg:w-[84%]">
+    <div className="flex w-full flex-col md:w-[90%] lg:w-[84%]">
       <div className="mb-[20px] flex flex-col">
         <Titulo icon={<FaRocket size={34} />} text="Em alta" link="em-alta" />
-        <ul className="flex gap-[16px]">
+        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
           {emAlta.map((jogo) => (
             <Card key={jogo.id} jogo={jogo} />
           ))}
@@ -29,7 +29,7 @@ export default async function Categoria() {
           text="Mais hypados"
           link="melhores"
         />
-        <ul className="flex gap-[16px]">
+        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
           {bemAval.map((jogo) => (
             <Card key={jogo.id} jogo={jogo} />
           ))}
@@ -41,7 +41,7 @@ export default async function Categoria() {
           text="Lançamentos"
           link="lancamentos"
         />
-        <ul className="flex gap-[16px]">
+        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
           {lancamentos.map((jogo) => (
             <Card key={jogo.id} jogo={jogo} />
           ))}

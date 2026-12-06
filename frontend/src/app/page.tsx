@@ -3,7 +3,7 @@ import Intro from './_intro';
 
 export default function Home() {
   return (
-    <div>
+    <div className="w-full overflow-x-clip">
       <Intro />
       <Hero />
     </div>
