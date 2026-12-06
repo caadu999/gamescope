@@ -112,4 +112,17 @@ jobs:
         run: npm install -g vercel@latest
 
       - name: Deploy para Vercel
-        run: vercel --prod --yes --token=${{secrets.VERCEL_TOKEN}}
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Configure o secret VERCEL_TOKEN no GitHub Actions."
+            exit 1
+          fi
+          if [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::error::Configure VERCEL_ORG_ID e VERCEL_PROJECT_ID no GitHub Actions."
+            exit 1
+          fi
+          vercel --prod --yes --token="$VERCEL_TOKEN"
