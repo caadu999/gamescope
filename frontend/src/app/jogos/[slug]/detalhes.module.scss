@@ -1,0 +1,14 @@
+.detalhes {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 112px;
+  align-items: center;
+  gap: 1.8em;
+  width: 100%;
+  color: #e8e8e3;
+
+  @media (min-width: 768px) {
+    margin-top: 60px;
+  }
+}
