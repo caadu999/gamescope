@@ -1,7 +1,6 @@
 import { Poppins } from 'next/font/google';
 import styles from '@/components/hero/hero.module.scss';
 import { IoGameController } from 'react-icons/io5';
-import Destaque from '../destaque';
 import TituloHome from '../tituloHome';
 import CardFlutuante from '../cardFlutuante/cardFlutuante';
 import { FaArrowDown, FaFireAlt } from 'react-icons/fa';
@@ -60,23 +59,22 @@ export default function Hero() {
             jogar a seguir.
           </p>
         </HomeReveal>
-        <SearchInput entranceDelay={3.02} stacked />
-        <HomeReveal
-          className="relative mx-auto flex h-9 w-fit items-center justify-center gap-2 lg:mx-0"
-          delay={3.1}
-        >
-          <p className="font-bold">ou conheça nosso destaque</p>
-          <FaArrowDown aria-hidden="true" />
+        <SearchInput
+          entranceDelay={3.02}
+          stacked
+          afterToggle={
+            <HomeReveal
+              className="relative mx-auto flex h-9 w-fit items-center justify-center gap-2 lg:mx-0"
+              delay={3.1}
+            >
+              <p className="font-bold">ou conheça nossos destaques</p>
+              <FaArrowDown aria-hidden="true" />
 
-          <span className="absolute bottom-0 h-[1px] w-full bg-white"></span>
-        </HomeReveal>
+              <span className="absolute bottom-0 h-[1px] w-full bg-white"></span>
+            </HomeReveal>
+          }
+        />
       </div>
-      <HomeReveal
-        className="mb-10 mt-3 flex w-full items-center justify-center"
-        delay={3.17}
-      >
-        <Destaque />
-      </HomeReveal>
     </section>
   );
 }

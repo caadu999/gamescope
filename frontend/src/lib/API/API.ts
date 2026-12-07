@@ -6,7 +6,7 @@ const agora = Math.floor(Date.now() / 1000);
 
 // jogo em destaque
 
-export async function getJogoDestacado() {
+export async function getJogosDestacados() {
   const response = await fetch('https://api.igdb.com/v4/games', {
     method: 'POST',
     headers: {
@@ -14,7 +14,7 @@ export async function getJogoDestacado() {
       'Client-ID': process.env.CLIENT_ID!,
       Authorization: `Bearer ${process.env.ACCESS_TOKEN}`,
     },
-    body: 'fields name, id, slug, summary, rating,genres.name, total_rating_count, cover.image_id; where rating != null & cover != null & summary != null & total_rating_count > 500 & rating > 90; sort total_rating_count desc; limit 1;',
+    body: 'fields name, id, slug, summary, rating,genres.name, total_rating_count, cover.image_id; where rating != null & cover != null & summary != null & total_rating_count > 500 & rating > 90; sort total_rating_count desc; limit 5;',
   });
 
   console.log('Credenciais:', {
@@ -23,11 +23,11 @@ export async function getJogoDestacado() {
   });
 
   if (!response.ok) {
-    throw new Error(`Erro ao buscar jogo: ${response.status}`);
+    throw new Error(`Erro ao buscar jogos em destaque: ${response.status}`);
   }
 
   const data = await response.json();
-  return data[0] as Resultss;
+  return data as Resultss[];
 }
 
 //pagina do jogo

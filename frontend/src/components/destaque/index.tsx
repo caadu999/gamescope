@@ -1,68 +1,68 @@
-import { getJogoDestacado } from '@/lib/API/API';
+import type { Resultss } from '@/types/types';
 import Link from 'next/link';
-import { PiStarFourFill } from 'react-icons/pi';
 
 import { oldschoolGrotesk } from '@/lib/fonts';
 import Salvar from '../salvarButton/salvar';
-import { suisse } from '../../../public/fonts/fonts';
 import { CursorFollow } from './cursorHover';
 import { geist } from '../../../public/fonts/fonts';
 
-export default async function Destaque() {
-  const jogos = await getJogoDestacado();
-  const descricao = `${jogos.summary?.substring(0, 180)}...`;
+export default function Destaque({
+  jogo,
+  posicao,
+}: {
+  jogo: Resultss;
+  posicao: number;
+}) {
+  const descricao = `${jogo.summary?.substring(0, 180)}...`;
 
   return (
-    <Link
-      className="w-[calc(100%+24px)] max-w-[408px] shrink-0 md:w-auto md:max-w-none md:shrink"
-      href={`/jogos/${jogos.slug}`}
-    >
-      <CursorFollow label="Veja o destaque">
-        <section className="flex w-full flex-col items-center rounded-[20px] border-[1px] border-solid border-[#2e2e2e] bg-[#111111] p-4 lg:h-[400px] lg:w-[944px] lg:flex-row lg:gap-6 lg:p-4 xl:w-[1140px]">
+    <CursorFollow label="Veja o destaque">
+      <article className="relative flex w-full flex-col items-center rounded-[20px] bg-[#0a0a0a] p-4 text-white lg:h-[400px] lg:flex-row lg:gap-6">
+        <div className="relative flex h-[clamp(9rem,32vh,20rem)] w-full flex-col justify-between overflow-hidden rounded-lg p-4 lg:h-full lg:w-96">
           <div
-            className="flex h-80 w-[100%] flex-col justify-between rounded-lg bg-cover bg-center p-4 lg:h-full lg:w-96"
+            aria-hidden="true"
+            className="absolute inset-0 bg-cover bg-center [transform:scale(var(--escala-capa,1))]"
             style={{
-              backgroundImage: `url(https://images.igdb.com/igdb/image/upload/t_cover_big/${jogos?.cover?.image_id}.jpg)`,
+              backgroundImage: `url(https://images.igdb.com/igdb/image/upload/t_cover_big/${jogo?.cover?.image_id}.jpg)`,
             }}
+          />
+          <div
+            className={`relative flex h-14 w-14 items-center justify-center rounded-xl bg-[#0d0d0d] text-3xl leading-none text-white ${oldschoolGrotesk.className}`}
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#161513] p-2">
-              <PiStarFourFill size={40} color="#D2D2CD" />
+            {posicao}
+          </div>
+        </div>
+        <div className="flex w-[100%] flex-col justify-center gap-4 overflow-hidden p-4 lg:h-full lg:w-5/6 lg:justify-between lg:p-0 2xl:h-full">
+          <h3
+            className={`mt-4 w-[90%] border-b border-dotted border-[#638348] pb-2 text-3xl lg:mt-0 lg:pb-3 lg:text-5xl ${oldschoolGrotesk.className}`}
+          >
+            {jogo.name}
+          </h3>
+          <p className="mb-2 lg:w-[90%] xl:text-lg 2xl:mb-4 2xl:w-[84%]">
+            {descricao}
+          </p>
+          <div className="flex items-center justify-between gap-4 lg:w-full">
+            <ul className={`hidden gap-4 lg:flex ${geist.className}`}>
+              {jogo?.genres?.slice(0, 3).map((genre) => (
+                <li
+                  key={genre.id}
+                  className="rounded-[3px] bg-[#cdf2aa] px-4 py-1 text-[18px] font-bold text-[#141414]"
+                >
+                  {genre.name}
+                </li>
+              ))}
+            </ul>
+            <div className="relative z-10 text-white">
+              <Salvar jogo={jogo} />
             </div>
           </div>
-          <div className="flex w-[100%] flex-col justify-center gap-4 overflow-hidden p-4 lg:h-full lg:w-5/6 lg:justify-between lg:p-0 2xl:h-full">
-            <div className="flex flex-col gap-2">
-              <p className={`hidden lg:block lg:font-bold ${suisse.className}`}>
-                DESTAQUE
-              </p>
-              <h2
-                className={`mt-4 w-[90%] border-b-[1px] border-dotted border-[#434141] pb-2 text-3xl text-[#E8E8E3] lg:mt-0 lg:pb-3 lg:text-5xl ${oldschoolGrotesk.className}`}
-              >
-                {jogos.name}
-              </h2>
-            </div>
-            <p
-              className={`mb-2 text-[#b9b6b6] lg:w-[90%] xl:text-lg 2xl:mb-4 2xl:w-[84%]`}
-            >
-              {descricao}
-            </p>
-            <div className="flex items-center justify-between gap-4 lg:w-full">
-              <ul className={`hidden gap-4 lg:flex ${geist.className}`}>
-                {jogos?.genres?.slice(0, 3).map((genre) => (
-                  <li
-                    key={genre.id}
-                    className="rounded-[3px] bg-[#E8E8E3] px-4 py-1 text-[18px] font-bold text-[#141414]"
-                  >
-                    {genre.name}
-                  </li>
-                ))}
-              </ul>
-              <div>
-                <Salvar jogo={jogos} />
-              </div>
-            </div>
-          </div>
-        </section>
-      </CursorFollow>
-    </Link>
+        </div>
+        <Link
+          href={`/jogos/${jogo.slug}`}
+          aria-label={jogo.name}
+          className="absolute inset-0 rounded-[20px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141414]"
+        />
+      </article>
+    </CursorFollow>
   );
 }
